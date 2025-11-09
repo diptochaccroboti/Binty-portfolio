@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binty Rani Mitra - Full-Stack Developer & Medical AI Researcher</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Poppins', 'sans-serif'] },
+                    colors: {
+                        pink: '#FF6BCD',
+                        purple: '#8B5CF6',
+                        teal: '#14B8A6',
+                        dark: '#0F172A',
+                        light: '#F8FAFC',
+                        glass: 'rgba(255, 255, 255, 0.1)'
+                    },
+                    backdropBlur: { 'xl': '16px' },
+                    animation: {
+                        float: 'float 6s ease-in-out infinite',
+                        glow: 'glow 3s ease-in-out infinite alternate',
+                        'fade-in': 'fadeIn 1s ease-out forwards'
+                    },
+                    keyframes: {
+                        float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-15px)' } },
+                        glow: { '0%': { boxShadow: '0 0 20px rgba(255,107,205,0.4)' }, '100%': { boxShadow: '0 0 40px rgba(139,92,246,0.7)' } },
+                        fadeIn: { '0%': { opacity: 0, transform: 'translateY(30px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass { backdrop-filter: blur(16px); background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255,255,255,0.2); }
+        .text-gradient { background: linear-gradient(to right, #FF6BCD, #8B5CF6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1e293b; }
+        ::-webkit-scrollbar-thumb { background: #FF6BCD; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8B5CF6; }
+    </style>
+</head>
+<body class="bg-dark text-light min-h-screen">
+
+    <!-- Floating Background Blobs -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute top-10 left-10 w-96 h-96 bg-pink rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
+        <div class="absolute top-40 right-20 w-80 h-80 bg-purple rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse delay-1000"></div>
+        <div class="absolute bottom-32 left-1/3 w-72 h-72 bg-teal rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse delay-2000"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass shadow-2xl">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-gradient">Binty Rani Mitra</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="hover:text-pink transition font-medium">Home</a>
+                <a href="#about" class="hover:text-pink transition font-medium">About</a>
+                <a href="#skills" class="hover:text-pink transition font-medium">Skills</a>
+                <a href="#education" class="hover:text-pink transition font-medium">Education</a>
+                <a href="#experience" class="hover:text-pink transition font-medium">Experience</a>
+                <a href="#projects" class="hover:text-pink transition font-medium">Projects</a>
+                <a href="#contact" class="hover:text-pink transition font-medium">Contact</a>
+            </div>
+            <button id="mobile-menu-btn" class="md:hidden text-2xl"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 bg-dark/95 z-40 hidden flex items-center justify-center">
+        <div class="text-center space-y-8 text-2xl">
+            <a href="#home" class="block hover:text-pink transition">Home</a>
+            <a href="#about" class="block hover:text-pink transition">About</a>
+            <a href="#skills" class="block hover:text-pink transition">Skills</a>
+            <a href="#education" class="block hover:text-pink transition">Education</a>
+            <a href="#experience" class="block hover:text-pink transition">Experience</a>
+            <a href="#projects" class="block hover:text-pink transition">Projects</a>
+            <a href="#contact" class="block hover:text-pink transition">Contact</a>
+        </div>
+        <button id="close-menu" class="absolute top-8 right-8 text-4xl text-pink"><i class="fas fa-times"></i></button>
+    </div>
+
+    <!-- Hero -->
+    <section id="home" class="min-h-screen flex items-center justify-center px-6 pt-24">
+        <div class="text-center max-w-4xl mx-auto">
+            <div class="mb-10 animate-float">
+                <img src="1.jpg" alt="Binty" class="mx-auto rounded-full border-8 border-pink shadow-2xl w-56 h-56 object-cover">
+            </div>
+            <h1 class="text-6xl md:text-8xl font-extrabold mb-4 text-gradient animate-fade-in">Binty Rani Mitra</h1>
+            <p class="text-2xl md:text-4xl font-light mb-6 text-pink">Full-Stack Developer & Medical Vision Researcher</p>
+            <p class="text-lg md:text-xl mb-10 opacity-90">Passionate about AI-powered healthcare & elegant web solutions</p>
+            <a href="#contact" class="bg-gradient-to-r from-pink to-purple px-10 py-4 rounded-full text-white font-bold text-lg shadow-2xl hover:scale-110 transition inline-block">
+                Hire Me <i class="fas fa-heart ml-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-24 px-6 bg-gradient-to-b from-dark to-purple/10">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-extrabold text-center mb-16 text-gradient">About Me</h2>
+            <div class="glass rounded-3xl p-10 md:p-16 shadow-2xl">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <p class="text-lg leading-relaxed mb-6">
+                            Hi, I'm <span class="text-pink font-bold">Binty Rani Mitra</span>, a fresh CSE graduate from 
+                            <span class="text-purple font-bold">Daffodil International University</span> with a passion for 
+                            building impactful healthcare solutions.
+                        </p>
+                        <p class="text-lg leading-relaxed mb-6">
+                            As a <span class="text-teal font-bold">full-stack web developer</span>, I specialize in HTML, CSS, JavaScript, PHP, MySQL, 
+                            and modern frameworks. I led the development of the <span class="text-pink font-bold">Hemophilia Society of Bangladesh</span> 
+                            patient care system — a life-changing platform.
+                        </p>
+                        <p class="text-lg leading-relaxed">
+                            My research focuses on <span class="text-purple font-bold">medical computer vision</span> and smart healthcare systems. 
+                            Currently, two of my hemophilia-related research papers are under review.
+                        </p>
+                    </div>
+                    <div class="text-center">
+                        <div class="glass p-8 rounded-2xl animate-glow">
+                            <h3 class="text-3xl font-bold text-gradient mb-8">At a Glance</h3>
+                            <div class="space-y-6 text-left">
+                                <div class="flex justify-between"><span>Graduation</span><span class="text-pink font-bold">2025</span></div>
+                                <div class="flex justify-between"><span>CGPA</span><span class="text-pink font-bold">3.60/4.00</span></div>
+                                <div class="flex justify-between"><span>Role</span><span class="text-pink font-bold">Lead Developer @ HSB</span></div>
+                                <div class="flex justify-between"><span>Papers</span><span class="text-pink font-bold">2 Under Review</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-extrabold text-center mb-16 text-gradient">Skills</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="glass p-8 rounded-2xl text-center hover:scale-110 transition transform">
+                    <div class="text-5xl mb-4">HTML</div>
+                    <p class="font-bold text-gradient">HTML5</p>
+                </div>
+                <div class="glass p-8 rounded-2xl text-center hover:scale-110 transition">
+                    <div class="text-5xl mb-4">CSS</div>
+                    <p class="font-bold text-gradient">CSS3 + Tailwind</p>
+                </div>
+                <div class="glass p-8 rounded-2xl text-center hover:scale-110 transition">
+                    <div class="text-5xl mb-4">JS</div>
+                    <p class="font-bold text-gradient">JavaScript</p>
+                </div>
+                <div class="glass p-8 rounded-2xl text-center hover:scale-110 transition">
+                    <div class="text-5xl mb-4">PHP</div>
+                    <p class="font-bold text-gradient">PHP</p>
+                </div>
+                <div class="glass p-8 rounded-2xl text-center hover:scale-110 transition">
+                    <div class="text-5xl mb-4">Database</div>
+                    <p class="font-bold text-gradient">MySQL</p>
+                </div>
+                <div class="glass p-8 rounded-2xl text-center hover:scale-110 transition">
+                    <div class="text-5xl mb-4">Firebase</div>
+                    <p class="font-bold text-gradient">Firebase</p>
+                </div>
+                <div class="glass p-8 rounded-2xl text-center hover:scale-110 transition">
+                    <div class="text-5xl mb-4">Python</div>
+                    <p class="font-bold text-gradient">Python</p>
+                </div>
+                <div class="glass p-8 rounded-2xl text-center hover:scale-110 transition">
+                    <div class="text-5xl mb-4">Flutter</div>
+                    <p class="font-bold text-gradient">Dart (Basic)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="py-24 px-6 bg-gradient-to-b from-dark to-teal/10">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-extrabold text-center mb-16 text-gradient">Education</h2>
+            <div class="space-y-8">
+                <div class="glass p-10 rounded-3xl shadow-2xl hover:glow transition">
+                    <h3 class="text-3xl font-bold text-pink">Bachelor of Computer Science & Engineering</h3>
+                    <p class="text-xl mt-2">Daffodil International University</p>
+                    <p class="text-lg opacity-90">2021 - 2025 | CGPA: <span class="text-gradient font-bold">3.60/4.00</span></p>
+                </div>
+                <div class="glass p-10 rounded-3xl shadow-2xl hover:glow transition">
+                    <h3 class="text-3xl font-bold text-purple">Higher Secondary Certificate</h3>
+                    <p class="text-xl mt-2">Adhyapak Abdul Majid College</p>
+                    <p class="text-lg opacity-90">2018 - 2020 | GPA: <span class="text-gradient font-bold">4.83/5.00</span></p>
+                </div>
+                <div class="glass p-10 rounded-3xl shadow-2xl hover:glow transition">
+                    <h3 class="text-3xl font-bold text-teal">Secondary School Certificate</h3>
+                    <p class="text-xl mt-2">Bataichari High School</p>
+                    <p class="text-lg opacity-90">2016 - 2018 | GPA: <span class="text-gradient font-bold">4.56/5.00</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-extrabold text-center mb-16 text-gradient">Experience</h2>
+            <div class="glass p-12 rounded-3xl shadow-2xl animate-glow">
+                <h3 class="text-4xl font-bold text-pink mb-4">Lead System Developer</h3>
+                <p class="text-2xl text-purple mb-4">Hemophilia Society of Bangladesh (2025 - Present)</p>
+                <p class="text-lg leading-relaxed">
+                    Leading a team to develop a comprehensive web-based system for hemophilia patients including 
+                    smart card integration, real-time health tracking, and educational resources.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="py-24 px-6 bg-gradient-to-b from-dark to-pink/10">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl font-extrabold text-center mb-16 text-gradient">Projects & Research</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <div class="glass rounded-3xl overflow-hidden shadow-2xl group">
+                    <img src="2.png" class="w-full h-64 object-cover group-hover:scale-110 transition">
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-pink mb-3">HSB Patient Care System</h3>
+                        <p>Next-gen hemophilia management with smart cards & education platform</p>
+                    </div>
+                </div>
+                <div class="glass rounded-3xl overflow-hidden shadow-2xl group">
+                    <img src="3.png" class="w-full h-64 object-cover group-hover:scale-110 transition">
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-purple mb-3">Rail Gate Safety System</h3>
+                        <p>ESP32-based accident prevention using IoT</p>
+                    </div>
+                </div>
+                <div class="glass rounded-3xl overflow-hidden shadow-2xl group">
+                    <img src="4.jpg" class="w-full h-64 object-cover group-hover:scale-110 transition">
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-teal mb-3">University Bus Tracker</h3>
+                        <p>Flutter app for real-time bus management</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 text-center">
+                <div class="glass inline-block px-12 py-8 rounded-3xl">
+                    <h3 class="text-2xl font-bold text-gradient mb-4">Research Papers</h3>
+                    <p class="text-lg">2 Hemophilia-related papers currently under review</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-24 px-6 bg-gradient-to-br from-pink via-purple to-teal">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-5xl md:text-7xl font-extrabold mb-10 text-white">Let's Connect!</h2>
+            <div class="glass rounded-3xl p-12 shadow-2xl">
+                <div class="space-y-8 mb-10">
+                    <div class="flex items-center justify-center gap-6 text-xl">
+                        <i class="fas fa-phone text-pink text-3xl"></i>
+                        <span class="font-bold">+880 1310-036341</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-6 text-xl">
+                        <i class="fas fa-envelope text-purple text-3xl"></i>
+                        <span class="font-bold">bintymitra6@gmail.com</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-6 text-xl">
+                        <i class="fas fa-map-marker-alt text-teal text-3xl"></i>
+                        <span class="font-bold">Lalkuthi, Mirpur 1, Dhaka</span>
+                    </div>
+                </div>
+                <a href="mailto:bintymitra6@gmail.com" class="bg-white text-dark px-12 py-5 rounded-full text-xl font-bold hover:scale-110 transition shadow-2xl inline-block">
+                    Send Message <i class="fas fa-paper-plane ml-3"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 text-center bg-dark/50">
+        <p class="text-pink">&copy; 2025 Binty Rani Mitra. Crafted with <i class="fas fa-heart text-red-500"></i> & Code</p>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.remove('hidden');
+        });
+        document.getElementById('close-menu').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.add('hidden');
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Fade in on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        document.querySelectorAll('.glass, h2, p, img').forEach(el => {
+            el.style.opacity = 0;
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.8s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
